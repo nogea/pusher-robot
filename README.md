@@ -31,7 +31,7 @@ A webcam above the table finds the robot and the puck. A Mac picks two wheel spe
 | Drive | Two smart servos, one per wheel, plus a smooth rear foot |
 | Wheels | 90 mm across, 121 mm apart (center to center) |
 | Top speed | About 0.5 m/s (from the servo's rated speed) |
-| Electronics cost | About $117 before the webcam, switch lead and screws (December 2026 prices) |
+| Electronics cost | About $113 before tax, webcam and screws (December 2026 prices) |
 
 ## What's in here
 
@@ -43,6 +43,7 @@ A webcam above the table finds the robot and the puck. A Mac picks two wheel spe
 | [`docs/tests.md`](docs/tests.md) | What was checked, and what those checks can't tell you |
 | [`docs/learning.md`](docs/learning.md) | The first game and a starting point for training |
 | [`docs/prior-work.md`](docs/prior-work.md) | Similar projects and what they found |
+| [`docs/design-notes.md`](docs/design-notes.md) | Why it is built this way, what was rejected, tight sizes, sources and worries |
 | [`docs/open-questions.md`](docs/open-questions.md) | What still needs measuring or deciding |
 | `robot.json` | The key numbers, for scripts |
 | `print/` | STL for each piece, and 3MF plates laid out for a Bambu P1-size bed |

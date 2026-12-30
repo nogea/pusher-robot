@@ -25,8 +25,8 @@ No soldering and no glue. This order comes from the 3D model. Nobody has built i
 ## First power-up
 
 1. Set the robot on a box so its wheels are in the air. It can move as soon as it has power.
-2. Switch the lead off, then connect it between the battery and the board. Keep the switch within reach.
-3. Turn it on and send each wheel a slow speed. If one turns the wrong way, flip its sign in software.
+2. Confirm the board accepts 12.6 V (see [parts](parts.md)). Switch the battery off, then connect it to the board with its own cable. The battery's switch is the quick stop, so check that you can reach it through the back window.
+3. Turn it on, cap the servo torque, and send each wheel a slow speed. If one turns the wrong way, flip its sign in software.
 4. Put the strips around the table edge before its first drive.
 
 Charge the battery only with its own charger, while someone is around. Stop using it if it is swollen, dented or hot.

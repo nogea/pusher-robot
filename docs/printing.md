@@ -26,6 +26,6 @@ Sizes are rounded. Use the files for the real shapes.
 | Tire on wheel | Tire is 81.4 mm inside, rim is 82 mm, so it stretches on |
 | M3 screws into the body | Cut their own thread in the plastic |
 | M2 screws into the servos | Go into the servo's own holes. **Never longer than 8 mm** |
-| Battery between the rails | Sliding fit around a 63 mm wide pack |
+| Battery between the rails | 64.5 mm slot, drawn for a 63 mm wide pack. To be widened |
 
 None of these has been test-printed.
