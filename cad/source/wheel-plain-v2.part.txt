@@ -1,0 +1,45 @@
+partdown 3
+part "Wheel" {
+  material "PLA"
+  color "#f4ecdc"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the bare wheel rolls on its two lips, so this must stay twice the axle height
+  param rim_d = 90 mm in 88..92 mm "Rolling diameter, bare"
+  param deep = 1.5 mm in 0.8..2 mm "Depth of the channel"
+  param rim_in = 78 mm in 60..80 mm "Inside of the rim"
+  param skin = 0.4 mm in 0..0.6 mm "Skin to drill out of each screw hole"
+  let r = rim_d / 2
+
+  // The narrow neck reaches through the side wall to the servo's disc. The rim has two lips to roll on, and a channel for an optional wrap.
+  // why: the upper lip's channel side slopes 45 degrees, so it prints with no supports. The other side is upright, which leaves a flat 6 mm floor for a band
+  // why: the edge on the print plate has a 0.5 mm slope, so a spread first layer can't touch the floor. The other corners are rounded to spare a wood floor
+  // Each lip keeps a flat about 1 mm wide, at the full 90 mm. The track stays at about 121 mm.
+  sketch half on xz {
+    outline = path([0, 0], line([0, 9.5 mm]), line([3.6 mm, 9.5 mm]), line([3.6 mm, 13 mm]), line([11.8 mm, 14.5 mm]), line([11.8 mm, rim_in / 2]), line([4.8 mm, rim_in / 2]),
+      line([4.8 mm, r - 0.5 mm]), arc([5.3 mm, r], through: [4.946 mm, r - 0.146 mm]), line([6.293 mm, r]), arc([6.646 mm, r - 0.146 mm], through: [6.484 mm, r - 0.038 mm]),
+      line([6.5 mm + deep, r - deep]), line([14 mm, r - deep]), line([14 mm, r - 0.25 mm]), arc([14.25 mm, r], through: [14.073 mm, r - 0.073 mm]),
+      line([15.196 mm, r]), arc([15.373 mm, r - 0.073 mm], through: [15.292 mm, r - 0.019 mm]), line([15.8 mm, r - 0.5 mm]), line([15.8 mm, 0]))
+  }
+  wheel = revolve(half, axis: x)
+  // Three narrow grooves show the wheel turning, and are easy to print face down.
+  sketch mark_plan on yz(15.8 mm) { marks = turn(spin(slot(from: [17 mm, 0], to: [31 mm, 0], width: 3 mm), count: 3), 45 deg) }
+  marks = cut(mark_plan, depth: 1.2 mm)
+  // One small notch across both lips, in line with a marking groove. It gives the print seam a place below the rolling surface.
+  // why: at 1.5 mm wide the wheel drops only 0.006 mm there
+  sketch seam_plan on yz(16 mm) { seam = turn(polygon([[r - 0.6 mm, 0], [r + 0.15 mm, 0.94 mm], [r + 0.15 mm, -0.94 mm]]), 45 deg) }
+  seam = cut(seam_plan, depth: 12 mm)
+  // Room for the servo's own center screw.
+  sketch middle_plan on yz(2.5 mm) { middle = circle(d: 7.6 mm) }
+  middle = cut(middle_plan, depth: 2.5 mm)
+  // Deep holes for the wheel screws' heads. Each leaves 3.6 mm of plastic under the head.
+  screw_bores = hole(wheel.right, at: ring(center: [0, 0], d: 14 mm, count: 4), d: 6.5 mm, depth: 12.2 mm)
+  // Each screw hole stops short of its deep hole, so the seat prints as one short bridge. Drill the skin out by hand from the neck, 3.4 mm.
+  // why: stepped bridges (a slot, then a square) need no drilling, but they cut the neck nearly loose: about 0.9 against 3.8 in the 30 N knock test
+  sketch screw_plan on yz(3.6 mm - skin) { screws = repeat(circle(d: 3.4 mm), at: ring(center: [0, 0], d: 14 mm, count: 4)) }
+  disc_screws = cut(screw_plan, depth: 3.6 mm - skin)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame at_disc = axis(screw_bores, at: wheel.right)
+  frame print_bed = place(wheel.right, at: [0, 0])
+}
