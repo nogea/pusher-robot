@@ -1,0 +1,79 @@
+partdown 3
+part "Chassis" {
+  material "PETG"
+  color "#2f7f79"
+  made by print(walls: 5, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 6 mm in 5..6.5 mm "Side wall"
+  param floor_t = 3 mm in 2.4..5 mm "Floor"
+  param battery_w = 63 mm in 55..66 mm "Battery width"
+  param axle_z = 45 mm in 44..48 mm "Axle height"
+  param top_z = 60 mm in 58..65 mm "Height of the tub"
+  let bottom_z = 3.8 mm
+  let half_w = 47 mm + wall
+  let inner_w = 47 mm
+  let rib_in = battery_w / 2 + 0.75 mm
+  let front_y = -45 mm
+  let rear_y = 69 mm
+
+  // One tub carries everything, so nothing can shift out of line.
+  sketch tub_plan on xy(bottom_z) { outline = rect(2 * half_w, rear_y - front_y, center: [0, 12 mm], corner: [8 mm, 8 mm, 3 mm, 3 mm]) }
+  tub = extrude(tub_plan, top_z - bottom_z)
+  // The inside is open at the top for the servos and at the rear for the battery.
+  sketch inside_plan on xy(top_z + 5 mm) { outline = rect(2 * inner_w, 120 mm, center: [0, 22 mm]) }
+  inside = cut(inside_plan, depth: top_z + 5 mm - bottom_z - floor_t)
+
+  // Two rails guide the battery and carry the inner ends of the servos.
+  sketch rail_plan on xy(bottom_z) {
+    rail = rect(3 mm, rear_y - front_y - 4 mm, center: [rib_in + 1.5 mm, 14 mm])
+    rails = rail + mirror(rail, across: y)
+  }
+  rails = extrude(rail_plan, 32.5 mm - bottom_z)
+  // Short ribs under each servo tie the side wall to the rail, to stiffen it against a knock on a wheel.
+  sketch brace_plan on xy(bottom_z) {
+    brace = repeat(rect(14 mm, 4 mm, center: [41 mm, 0]), at: [[0, 6.5 mm], [0, 18 mm], [0, 30 mm]])
+    braces = brace + mirror(brace, across: y)
+  }
+  braces = extrude(brace_plan, 32.5 mm - bottom_z)
+  // Solid corners take the screws of the canopy and the tail.
+  sketch corner_plan on xy(bottom_z) {
+    front_block = rect(12 mm, 12 mm, center: [41.25 mm, -34 mm])
+    rear_block = rect(12 mm, 10 mm, center: [41.25 mm, 64 mm])
+    blocks = front_block + rear_block + mirror(front_block, across: y) + mirror(rear_block, across: y)
+  }
+  corners = extrude(corner_plan, top_z - bottom_z)
+
+  // The raised label on each servo sits in this shallow pocket.
+  let label = formula(is: rect(28 mm, 15.4 mm, center: [22.2 mm, axle_z], corner: 1 mm))
+  sketch label_right_plan on yz(inner_w + 1.7 mm) { label_area = label() }
+  label_right = cut(label_right_plan, depth: 3 mm)
+  sketch label_left_plan on yz(1 mm - inner_w) { label_area = label() }
+  label_left = cut(label_left_plan, depth: 2.7 mm)
+  // Each servo's disc reaches the wheel through this opening.
+  sketch disc_plan on yz { disc = circle(d: 20.6 mm, center: [0, axle_z]) }
+  disc_openings = cut(disc_plan)
+
+  // why: 8 mm screws leave 4 mm of wall under each head and reach 4 mm into the servo, short of its gears
+  // Four small screws hold each servo's drive face to the wall.
+  servo_screws_right = hole(tub.right, at: [[8.3 mm, axle_z + 10.25 mm], [8.3 mm, axle_z - 10.25 mm], [29 mm, axle_z + 10.25 mm], [29 mm, axle_z - 10.25 mm]], d: 2.4 mm, depth: wall + 0.5 mm, counterbore_d: 4.4 mm, counterbore_depth: wall - 4 mm)
+  servo_screws_left = hole(tub.left, at: [[-8.3 mm, axle_z + 10.25 mm], [-8.3 mm, axle_z - 10.25 mm], [-29 mm, axle_z + 10.25 mm], [-29 mm, axle_z - 10.25 mm]], d: 2.4 mm, depth: wall + 0.5 mm, counterbore_d: 4.4 mm, counterbore_depth: wall - 4 mm)
+  // M3 screws cut their own thread in these.
+  // why: every hole here stays clear of the battery
+  scoop_screws = hole(tub.front, at: [[-41 mm, 9 mm], [41 mm, 9 mm], [-41 mm, 21 mm], [41 mm, 21 mm]], thread: "M3", depth: 9 mm)
+  canopy_screws = hole(tub.top, at: [[-42 mm, -34 mm], [42 mm, -34 mm], [-42 mm, 62 mm], [42 mm, 62 mm]], thread: "M3", depth: 9 mm)
+  tail_screws = hole(corners.back, at: [[-42 mm, 12 mm], [42 mm, 12 mm], [-42 mm, 27 mm], [42 mm, 27 mm]], thread: "M3", depth: 10.5 mm)
+  // A bevel stops the first layer from spreading.
+  foot_bevel = chamfer(edges(tub.bottom, tub.sides), 0.8 mm)
+
+  frame seat_right = place(origin: [inner_w, 0, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat_left = place(origin: [0 - inner_w, 0, axle_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame battery_seat = place(origin: [0, -37 mm, bottom_z + floor_t], z: [0, 0, 1])
+  frame at_scoop = axis(scoop_screws, at: tub.front)
+  frame at_canopy = axis(canopy_screws, at: tub.top)
+  frame at_tail = axis(tail_screws, at: corners.back)
+  frame at_servo_right = axis(servo_screws_right, at: tub.right)
+  frame at_servo_left = axis(servo_screws_left, at: tub.left)
+  frame print_bed = place(tub.bottom, at: [0, 0])
+}

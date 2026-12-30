@@ -1,0 +1,26 @@
+partdown 3
+part "Wheel" {
+  material "PETG"
+  color "#f4ecdc"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param rim_d = 82 mm in 70..90 mm "Rim diameter"
+  let r = rim_d / 2
+
+  // The narrow neck reaches through the side wall to the servo's disc.
+  sketch half on xz {
+    outline = polygon([[0, 0], [0, 9.5 mm], [3.6 mm, 9.5 mm], [3.6 mm, 13 mm], [11.8 mm, 14.5 mm], [11.8 mm, r - 4 mm], [4.8 mm, r - 3 mm], [4.8 mm, r + 0.5 mm], [5.3 mm, r + 1 mm], [5.8 mm, r], [14.8 mm, r], [14.8 mm, r + 1 mm], [15.8 mm, r + 0.6 mm], [15.8 mm, 0]])
+  }
+  wheel = revolve(half, axis: x)
+  // Shallow round dimples show the wheel turning, with no gap for a finger.
+  sketch window_plan on yz(15.8 mm) { windows = spin(circle(d: 15 mm, center: [0, 26 mm]), count: 6) }
+  windows = cut(window_plan, depth: 1.2 mm)
+  // Room for the servo's own center screw.
+  sketch middle_plan on yz(2.5 mm) { middle = circle(d: 7.6 mm) }
+  middle = cut(middle_plan, depth: 2.5 mm)
+  disc_screws = hole(wheel.right, at: ring(center: [0, 0], d: 14 mm, count: 4), d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 12.2 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame at_disc = axis(disc_screws, at: wheel.right)
+  frame print_bed = place(wheel.right, at: [0, 0])
+}

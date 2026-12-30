@@ -1,0 +1,13 @@
+partdown 3
+part "Battery" {
+  bought
+  designation "TalentCell YB1203000 12 V 3000 mAh pack with charger"
+  mass 190 g
+  color "#3c4247"
+  // rough: only the outside size is published
+  sketch plan on xy { outline = rect(63 mm, 105 mm, center: [0, 52.5 mm], corner: 4 mm) }
+  pack = extrude(plan, 23.9 mm)
+  soft = fillet(edges(pack.top + pack.bottom, pack.sides), 2 mm)
+  color pack.back "#5b646b"
+  frame seat = place(pack.bottom, at: [0, 0])
+}

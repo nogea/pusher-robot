@@ -1,0 +1,20 @@
+partdown 3
+part "Tire" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#454b4f"
+  made by print(walls: 4, infill: 100)
+  or made by mold as "Silicone band"
+
+  param outer_d = 90 mm in 80..96 mm "Outer diameter"
+  // why: 0.6 mm smaller than the rim, so it stretches on and grips
+  param inner_d = 81.4 mm in 70..90 mm "Inner diameter before stretching"
+
+  // A low crown lets the robot turn on the spot without scrubbing.
+  sketch half on xz { band = path([6 mm, inner_d / 2], line([14.6 mm, inner_d / 2]), line([14.6 mm, outer_d / 2 - 1.2 mm]), arc([6 mm, outer_d / 2 - 1.2 mm], through: [10.3 mm, outer_d / 2])) }
+  band = revolve(half, axis: x)
+  // Shallow grooves shed dust.
+  sketch tread_plan on yz { tread = spin(rect(1.6 mm, 1.6 mm, center: [0, outer_d / 2]), count: 40) }
+  tread = cut(tread_plan)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(band.right, at: [0, 0])
+}

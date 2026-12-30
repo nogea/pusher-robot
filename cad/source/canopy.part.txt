@@ -1,0 +1,60 @@
+partdown 3
+part "Canopy" {
+  material "PETG"
+  color "#f4ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2.4 mm in 2..4 mm "Wall"
+  param roof = 3 mm in 2.4..5 mm "Roof"
+  param base_z = 60 mm in 58..65 mm "Height of its rim"
+  param top_z = 82 mm in 80..88 mm "Height of the roof"
+  param tag = 80 mm in 60..84 mm "Marker size"
+
+  // The cap continues the tub's outline.
+  sketch cap_plan on xy(base_z) { outline = rect(106 mm, 114 mm, center: [0, 12 mm], corner: [8 mm, 8 mm, 3 mm, 3 mm]) }
+  cap = extrude(cap_plan, top_z - base_z)
+  // A bevel prints cleanly with the roof on the bed.
+  crown = chamfer(edges(cap.top, cap.sides), 2 mm)
+  hollow = shell(open: cap.bottom, wall: wall, except: [[cap.top, roof]])
+
+  // Posts in the corners carry the four long screws down to the tub.
+  sketch post_plan on xy(base_z) {
+    front_post = rect(15 mm, 14 mm, center: [44.5 mm, -36 mm], corner: 5 mm)
+    rear_post = rect(15 mm, 12 mm, center: [44.5 mm, 62 mm], corner: 1 mm)
+    posts = (front_post + rear_post + mirror(front_post, across: y) + mirror(rear_post, across: y)) & offset(rect(106 mm, 114 mm, center: [0, 12 mm], corner: [8 mm, 8 mm, 3 mm, 3 mm]), -0.5 mm)
+  }
+  posts = extrude(post_plan, top_z - base_z - 1 mm)
+  // Fins press lightly close over the servos, so they can't lift.
+  sketch fin_plan on xy(57.65 mm) {
+    fin = rect(14 mm, 3 mm, center: [36 mm, 5 mm]) + rect(14 mm, 3 mm, center: [36 mm, 27 mm]) + rect(3 mm, 25 mm, center: [36 mm, 16 mm])
+    fins = fin + mirror(fin, across: y)
+  }
+  fins = extrude(fin_plan, top_z - 57.65 mm - 1 mm)
+  // The circuit board hangs from these, clear of the servos.
+  // rough: the hole pattern is published, but where the plugs sit on the board is not confirmed
+  sketch stand_plan on xy(top_z - 8 mm) { stands = repeat(circle(d: 6 mm), at: [[-11.5 mm, -9 mm], [11.5 mm, -9 mm], [-11.5 mm, 49 mm], [11.5 mm, 49 mm]]) }
+  stands = extrude(stand_plan, 7 mm)
+
+  // Long screws drop in from the roof.
+  long_screws = hole(cap.top, at: [[-42 mm, -34 mm], [42 mm, -34 mm], [-42 mm, 62 mm], [42 mm, 62 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: top_z - base_z - 6 mm)
+  board_screws = hole(stands.start, at: [[-11.5 mm, 9 mm], [11.5 mm, 9 mm], [-11.5 mm, -49 mm], [11.5 mm, -49 mm]], d: 2.1 mm, depth: 7 mm)
+
+  // Two round eyes let air in and show which way is forward.
+  eyes = hole(cap.front, at: [[-20 mm, 70.5 mm], [20 mm, 70.5 mm]], d: 12 mm, depth: 5 mm)
+  // The wide rear opening is for the USB cable and the power lead.
+  sketch port_plan on cap.back { port = rect(60 mm, 30 mm, center: [0, 61.5 mm], corner: 3 mm) }
+  port = cut(port_plan, depth: 5 mm)
+  // Corner marks show where the printed marker goes.
+  sketch tag_plan on cap.top {
+    mark = stroke([[tag / 2 - 8 mm, 12 mm + tag / 2], [tag / 2, 12 mm + tag / 2], [tag / 2, 4 mm + tag / 2]], width: 1 mm)
+    right_marks = mark + move(turn(mark, -90 deg), by: [-12 mm, 12 mm])
+    marks = right_marks + move(turn(right_marks, 180 deg), by: [0, 24 mm])
+  }
+  marks = cut(tag_plan, depth: 0.4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame at_board = axis(board_screws, at: stands.start)
+  frame board_seat = place(origin: [0, 20 mm, top_z - 8 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame print_bed = place(cap.top, at: [0, 0])
+}

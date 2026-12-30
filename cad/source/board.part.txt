@@ -1,0 +1,18 @@
+partdown 3
+part "Control board" {
+  bought
+  designation "Waveshare Servo Driver with ESP32, SKU 21593"
+  mass 20 g
+  color "#1f5fa8"
+  // rough: board outline and holes are published, the parts on it are stand-ins
+  sketch plan on xy { outline = rect(65 mm, 30 mm, corner: 3 mm) }
+  board = extrude(plan, 1.6 mm)
+  mounts = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [58 mm, 23 mm]), d: 2.75 mm)
+  sketch radio_plan on board.top { radio = rect(18 mm, 16 mm, center: [-8 mm, 0]) }
+  radio = extrude(radio_plan, 3.2 mm)
+  sketch jack_plan on board.top { jack = rect(14 mm, 9 mm, center: [25 mm, 0]) }
+  jack = extrude(jack_plan, 11 mm)
+  color radio.top "#c3c8cc"
+  color jack "#3c4247"
+  frame back = place(board.bottom, at: [0, 0])
+}

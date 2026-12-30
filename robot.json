@@ -1,0 +1,21 @@
+{
+  "status": "draft, not built",
+  "units": {"length": "mm", "mass": "g", "speed": "m/s"},
+  "axes": {"up": "+Z", "front": "-Y", "axle": "X"},
+  "size": [132, 161, 90],
+  "mass_estimated": 738,
+  "drive": {
+    "type": "differential",
+    "wheel_diameter": 90,
+    "track_width": 121,
+    "axle_height": 45,
+    "rear_support": "smooth fixed foot",
+    "max_speed_estimated": 0.5
+  },
+  "servo": {"model": "Waveshare ST3215-HS", "count": 2, "ids": {"at -X": 1, "at +X": 2}, "rated_rpm_at_12v": 106, "stall_current_a": 2.4},
+  "battery": {"model": "TalentCell YB1203000", "voltage_range": [9, 12.6], "max_current_a": 3},
+  "controller": {"model": "Waveshare Servo Driver with ESP32", "max_current_a": 5},
+  "scoop": {"mouth_width": 72, "height_above_table": 1.5},
+  "marker": {"family": "AprilTag 36h11", "black_square": 64, "position": "roof"},
+  "puck": {"diameter": 40, "height": 20, "mass": 15}
+}

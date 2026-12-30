@@ -1,0 +1,24 @@
+partdown 3
+part "Bus servo" {
+  bought
+  designation "Waveshare ST3215-HS bus servo, 12 V"
+  mass 68 g
+  color "#33373b"
+  // rough: outside sizes and screw holes follow the maker's drawing, details are simplified
+  sketch case_plan on yz { case = polygon([[-7.5 mm, -12.36 mm], [35.11 mm, -12.36 mm], [35.11 mm, 12.36 mm], [-7.5 mm, 12.36 mm], [-10.11 mm, 9.5 mm], [-10.11 mm, -9.5 mm]]) }
+  case = extrude(case_plan, 32 mm, down: true)
+  // The case is thinner around the output shaft.
+  sketch step_plan on yz { step = rect(20 mm, 30 mm, center: [-4.5 mm, 0]) }
+  step_front = cut(step_plan, depth: 1.5 mm)
+  sketch back_step_plan on yz(-30.5 mm) { step = rect(20 mm, 30 mm, center: [-4.5 mm, 0]) }
+  step_back = cut(back_step_plan, depth: 5 mm)
+  sketch label_plan on yz(-1 mm) { label = rect(24.6 mm, 14.6 mm, center: [22.6 mm, 0], corner: 1 mm) }
+  label = extrude(label_plan, 2.5 mm)
+  sketch disc_plan on yz(-2 mm) { shaft = circle(d: 8 mm) }
+  shaft = extrude(disc_plan, 3.5 mm)
+  sketch socket_plan on yz(-26 mm) { sockets = rect(4.6 mm, 10 mm, center: [14 mm, 5.2 mm]) + rect(4.6 mm, 10 mm, center: [14 mm, -5.2 mm]) }
+  sockets = cut(socket_plan, depth: 6 mm)
+  mount_holes = hole(case.start, at: [[8.3 mm, 10.25 mm], [8.3 mm, -10.25 mm], [29 mm, 10.25 mm], [29 mm, -10.25 mm]], d: 1.6 mm, depth: 4.5 mm)
+  frame mount = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame drive = place(origin: [1 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

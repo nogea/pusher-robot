@@ -1,0 +1,24 @@
+partdown 3
+part "Tail" {
+  material "PETG"
+  color "#f2a93b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 4 mm in 3..6 mm "Thickness"
+  param window_w = 52 mm in 30..56 mm "Battery window width"
+
+  // It closes the battery bay, so the battery can't slide out.
+  sketch plate_plan on xz(-73 mm) { outline = rect(104 mm, 31 mm, center: [0, 18.5 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, thick)
+  // The smooth foot is the robot's third point on the table.
+  sketch foot_plan on yz { foot = path([60 mm, 3.4 mm], arc([73 mm, 3 mm], through: [67 mm, 0]), line([73 mm, 3.4 mm])) }
+  foot = extrude(foot_plan, 26 mm, both: true)
+  // Plug, switch and charge lights stay in reach.
+  // rough: the side of the battery that has the plug is not confirmed
+  sketch window_plan on xz { window = rect(window_w, 16 mm, center: [0, 19 mm], corner: 3 mm) }
+  window = cut(window_plan)
+  tail_screws = hole(plate.back, at: [[-42 mm, 12 mm], [42 mm, 12 mm], [-42 mm, 27 mm], [42 mm, 27 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.back, at: [0, 0])
+}
