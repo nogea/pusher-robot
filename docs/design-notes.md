@@ -10,6 +10,8 @@ Why the robot is shaped the way it is, what was rejected, which sizes depend on 
 
 A complete first draft, not finished. `cad/source/` matches the 3D design, and fresh exports of the body and wheel are identical to `print/body.stl` and `print/wheel.stl` (checked).
 
+**What changed since this was written:** printing is in PLA, not PETG and TPU. The wheel is replaced by [wheel-plain-v2](wheel-plain-v2.md). A safer body is being drawn, with skids on the scoop and a ramped foot, after [crash tests](tests.md) showed this one gets trapped on small floor edges. Where these notes disagree with [printing](printing.md) or [open questions](open-questions.md), those are newer.
+
 Known changes still to make:
 
 1. Widen the battery slot for the USB version of the battery.
@@ -241,8 +243,8 @@ The left and right wheels and tires are the same part.
 
 **Suggested order**
 
-1. Test print one wheel and one tire.
-2. Settle the board voltage question.
-3. Measure the battery, board and servos when they arrive.
-4. Change the body and lid, re-run both strength tests, then export and push.
-5. Print the rest.
+1. Settle the board voltage question before the battery touches the board.
+2. Measure the battery, then test-print a thin slice of its slot.
+3. Measure the motors, discs and board, then test-print one motor corner of the body.
+4. Correct the wheel and the safer body, and run the strength, print and crash checks again.
+5. Print the rest, drive it from a laptop, and prove that it stops when the signal drops.

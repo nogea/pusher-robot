@@ -14,7 +14,7 @@ Hand-written code could probably play this one. That makes it a good first test 
 
 | | |
 |---|---|
-| Sees | Position and heading of the robot, position of the puck, X and net, all from the camera |
+| Sees | Position and heading of the robot, position of the puck, X and net, from the camera. Wheel position, speed, load, current, voltage and temperature, from the motors |
 | Does | Two wheel speeds |
 | Runs | On the Mac. Commands go over Wi-Fi |
 | Reward | Puck gets closer to the X, a bonus for stopping on it, a penalty for touching the net |
@@ -27,6 +27,8 @@ A trap to expect: reward touching the puck, and it may learn to nudge it forever
 2. Tune the simulator until it does the same. Friction, delay and motor response matter most.
 3. Vary those values during training, so the policy doesn't depend on one exact table.
 
+**Record everything from the first drive:** camera positions, motor readings, commands and times, all on one clock. Stop the robot on the robot itself when commands stop arriving.
+
 ## Then what
 
-Several pucks, a rolling ball, tag between two robots, two robots moving one box, other printed fronts, learning from a person driving, a language model that sets the goals, or running the policy on an FPGA.
+A real tennis ball, then the [court robot](../court-robot/README.md). Also several pucks, tag between two robots, two robots moving one box, other printed fronts, learning from a person driving, a language model that sets the goals, or running the policy on an FPGA.

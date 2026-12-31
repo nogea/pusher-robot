@@ -4,7 +4,7 @@ A small two-wheeled robot that learns to push things around a table.
 
 ![The robot](images/robot.png)
 
-First game: push one puck onto an X without touching a net. After that: tidying, fetch, tag with a second robot, and maybe one day a big one that collects tennis balls.
+First game: push one puck onto an X without touching a net. After that it practices with a real tennis ball, as the first step toward a [court robot](court-robot/README.md) that fetches balls between points in a match.
 
 **If you are an AI agent, read [AGENTS.md](AGENTS.md) first.**
 
@@ -12,15 +12,15 @@ First game: push one puck onto an X without touching a net. After that: tidying,
 
 | | |
 |---|---|
-| 3D design | Done, first version |
-| Print files | Exported as a **draft**. Please don't print the final set yet |
-| Real parts | Not bought or measured |
+| 3D design | First version done. A safer body is being drawn, and the wheel is redrawn |
+| Print files | **Drafts. Please print nothing yet.** Motors get measured first |
+| Real parts | Ordered. Due January 4 to 14, 2027. Not measured |
 | Physical robot | Does not exist yet. No fit has been test-printed |
 | Firmware, tracking, training code | Not written |
 
 ## How it works
 
-A webcam above the table finds the robot and the puck. A Mac picks two wheel speeds and sends them over Wi-Fi. The robot just drives. There is no camera or bump sensor on board, so most changes are software changes.
+A webcam above the table finds the robot and the puck. A Mac picks two wheel speeds and sends them over Wi-Fi. The robot just drives. There is no camera or bump sensor on board, but the motors report their position, speed, load, current, voltage and temperature, so the software can tell when it is stuck. Most changes are software changes.
 
 ## At a glance
 
@@ -44,6 +44,8 @@ A webcam above the table finds the robot and the puck. A Mac picks two wheel spe
 | [`docs/learning.md`](docs/learning.md) | The first game and a starting point for training |
 | [`docs/prior-work.md`](docs/prior-work.md) | Similar projects and what they found |
 | [`docs/design-notes.md`](docs/design-notes.md) | Why it is built this way, what was rejected, tight sizes, sources and worries |
+| [`court-robot/`](court-robot/README.md) | The plan for the tennis robot, what it must sense, and its simulations |
+| [`docs/wheel-plain-v2.md`](docs/wheel-plain-v2.md) | The new wheel, which needs no tire |
 | [`docs/open-questions.md`](docs/open-questions.md) | What still needs measuring or deciding |
 | `robot.json` | The key numbers, for scripts |
 | `print/` | STL for each piece, and 3MF plates laid out for a Bambu P1-size bed |

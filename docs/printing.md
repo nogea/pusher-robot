@@ -1,6 +1,28 @@
 # Printing
 
-Draft. Measure the real battery, servo and board first (see [open questions](open-questions.md)).
+**Print nothing yet.** Measure the real motors, battery and board first (see [open questions](open-questions.md)).
+
+The table below describes the first version, drawn for PETG and TPU. The printer we have uses **PLA with a 0.4 mm nozzle**, so these files will be replaced. Checked against our PLA rules:
+
+| Piece | Problem |
+|---|---|
+| Wheel | Steep lip, 15 mm flat spans, screw holes that start in mid-air, no slope at the bottom edge. Replaced by [wheel-plain-v2](wheel-plain-v2.md) |
+| Tire | Not needed with the new wheel |
+| Body | One overhang steeper than 45° |
+| Lid | Four screw holes that start in mid-air |
+| Scoop | No slope at the bottom edge |
+| Tail | Four screw holes that start in mid-air, no slope at the bottom edge |
+
+## Rules for new pieces (PLA)
+
+- Slope the bottom edge 0.5 mm. The first layer spreads.
+- Give the seam a place away from anything that rolls, slides or fits.
+- No ceiling with a hole in it. Close it with a 0.4 mm skin and drill it by hand.
+- Nothing leaning out more than 45°, and flat spans under 10 mm.
+- PLA softens near 55 °C, gives slowly under screws and cracks at cut threads. Use washers and pushed-in nuts.
+- Measure a real part before drawing around it, stretched or loaded as it will be used.
+
+## First version (PETG and TPU)
 
 | Piece | File | Qty | Size (mm) | Material | Walls | Infill | Side on the bed |
 |---|---|---|---|---|---|---|---|
@@ -17,7 +39,6 @@ Sizes are rounded. Use the files for the real shapes.
 - **Supports:** the overhang check found none needed with the sides above.
 - **Layer height:** not specified. Pick what suits the printer.
 - **Stronger is better for the body.** The side walls carry the servos, so keep its 5 walls.
-- **No TPU?** Wide rubber bands on the rims will do to start.
 
 ## Fits that matter
 

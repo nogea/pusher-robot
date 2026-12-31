@@ -1,6 +1,13 @@
 # Plain PLA wheel, version 2
 
-A test wheel that needs no tire. It replaces `wheel.stl` and `tire.stl` for the first print. Nothing has been printed yet, so all figures here are from the drawing or are estimates.
+A test wheel that needs no tire. It replaces `wheel.stl` and `tire.stl`. Nothing has been printed yet, so all figures here are from the drawing or are estimates.
+
+**Don't print this file. It will change first.** There will be no separate test print: the first real pair, in gray, is the test. Before that:
+
+1. Measure the real motor disc and fit the hub to it.
+2. Make the outer rolling edge 0.3 mm smaller, so it is clear which edge carries the robot. The edge nearer the body stays at 90.0 mm.
+3. Close the small openings beside the neck.
+4. Measure a rubber band while it is stretched around something wheel-sized, then set the channel depth so that it stands about 0.4 mm proud.
 
 | File | Use |
 |---|---|
