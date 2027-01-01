@@ -1,6 +1,6 @@
 # Court robot
 
-The next robot after the prototype. **A plan and simulations only. Nothing here is built or measured.** Updated 2026-12-30.
+The next robot after the prototype. **A plan and simulations only. Nothing here is built or measured.** Updated 2026-12-31.
 
 **Goal:** between points in a live tennis match, get a ball to the player and clear the balls that are in the way. It is for friendly matches on a hard court that allows it.
 
@@ -88,12 +88,12 @@ Ball positions, pickup time, misses, grip and weights are guesses.
 
 ## Order of work
 
-1. **Before parts arrive:** film a match from the net post, about 1.27 m up, including the path around the post at a change of ends. Ask the court. Push a cardboard mouth, with two 72 mm lanes and a thin divider, at balls in the open, at the net, at the fence and in a corner. Roll balls to someone's feet and time them.
-2. **Prototype:** print it, drive it from the laptop, measure the delay and prove that it stops when the signal drops.
-3. **Prototype with a real tennis ball:** collect, push, stop short and let it roll. Then the camera, resting corners and coming when called.
-4. **Full-size mouth pushed by hand** on a real court: take in, hold two, let out one.
+1. **Before parts arrive:** film 15 to 20 minutes of a match from the net post, about 1.27 m up, with the widest lens at the highest resolution. Include the path around the post at a change of ends. It shows where balls end up, how long there is between points, and whether a camera can see the balls. Ask the court.
+2. **Prototype:** print it, drive it from the laptop, measure the delay and prove that it stops when the signal drops. Then let a fixed camera steer it to a spot.
+3. **Printed fronts, tested at home.** The front is swappable. Simulate several, print the best two or three, and try them with real tennis balls in the open, against a wall, against a hanging net and in a corner.
+4. **The best front with a moving robot:** collect, push, stop short and let a ball roll. Then resting corners and coming when called.
 5. **Rerun the timing with measured numbers.** Then get an independent critique, and only then order motors.
-6. **Build one court robot.** Steer it by hand on an empty court, then between points, then let it run by itself.
+6. **Build one court robot.** Steer it with a remote on an empty court, then between points, then let it run by itself.
 
 ## Still open
 
