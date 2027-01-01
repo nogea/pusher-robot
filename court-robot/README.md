@@ -1,6 +1,6 @@
 # Court robot
 
-The next robot after the puck robot. **A plan and simulations only. Nothing here is built or measured.** Updated 2026-12-30.
+The next robot after the prototype. **A plan and simulations only. Nothing here is built or measured.** Updated 2026-12-30.
 
 **Goal:** between points in a live tennis match, get a ball to the player and clear the balls that are in the way. It is for friendly matches on a hard court that allows it.
 
@@ -89,8 +89,8 @@ Ball positions, pickup time, misses, grip and weights are guesses.
 ## Order of work
 
 1. **Before parts arrive:** film a match from the net post, about 1.27 m up, including the path around the post at a change of ends. Ask the court. Push a cardboard mouth, with two 72 mm lanes and a thin divider, at balls in the open, at the net, at the fence and in a corner. Roll balls to someone's feet and time them.
-2. **Puck robot:** print it, drive it from the laptop, measure the delay and prove that it stops when the signal drops.
-3. **Puck robot with a real tennis ball:** collect, push, stop short and let it roll. Then the camera, resting corners and coming when called.
+2. **Prototype:** print it, drive it from the laptop, measure the delay and prove that it stops when the signal drops.
+3. **Prototype with a real tennis ball:** collect, push, stop short and let it roll. Then the camera, resting corners and coming when called.
 4. **Full-size mouth pushed by hand** on a real court: take in, hold two, let out one.
 5. **Rerun the timing with measured numbers.** Then get an independent critique, and only then order motors.
 6. **Build one court robot.** Steer it by hand on an empty court, then between points, then let it run by itself.

@@ -27,7 +27,7 @@ Read this first, then only the files your task needs.
 - Units are millimeters. In the assembly, Z is up and the front (scoop) faces -Y. X runs along the axle.
 - The STL files are already turned the right way for the bed. The STEP files are in each part's own axes.
 - The same wheel file fits both sides.
-- The **puck robot** is the small one in `cad/` and `print/`. The **court robot** is the plan in `court-robot/`.
+- The **prototype** is the small robot in `cad/` and `print/`. The **court robot** is the plan in `court-robot/`.
 
 ## Useful things to report back
 
